@@ -1,0 +1,24 @@
+<svg width="390" height="347" viewBox="0 0 390 347" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_601_2667)">
+<path d="M0 335C0 341.627 5.37258 347 12 347H378C384.627 347 390 341.627 390 335V0H0V335Z" fill="url(#paint0_linear_601_2667)"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M333.188 381.994L332.884 417.084C430.5 402.403 492.533 337.042 477.912 255.378C466.2 189.96 406.946 110.378 332.25 -16C323.281 -1.89409 241.529 143.12 238.318 156.955C234.015 193.826 222.835 242.234 242.408 274.26C243.368 246.796 241.195 236.298 250.056 212.666C255.571 197.961 265.644 182.017 273.693 166.961C283.396 148.813 323.676 74.5542 333.894 60.788C424.574 212.815 520.933 314.376 333.186 381.991L333.188 381.994Z" fill="url(#paint1_linear_601_2667)"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M268.486 344.194L269.022 403.28C277.986 410.693 296.533 416.056 308.11 416.885L308.115 349.127C420.8 365.074 440.88 212.811 345.031 198.686C305.827 192.91 264.277 228.009 269.16 286.005C282.247 292.744 291.881 291.67 305.775 289.841C295.082 253.471 335.213 217.611 359.256 252.922C405.464 315.804 209.772 401.674 238.338 156.95C228.386 168.624 215.724 211.357 212.691 231.631C203.635 292.176 231.246 329.394 268.49 344.196L268.486 344.194Z" fill="url(#paint2_linear_601_2667)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_601_2667" x1="195" y1="364.5" x2="195" y2="78.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#41D8BF"/>
+<stop offset="1" stop-color="#6370E7"/>
+</linearGradient>
+<linearGradient id="paint1_linear_601_2667" x1="336" y1="69" x2="263" y2="262" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6370E7"/>
+<stop offset="1" stop-color="#6370E7" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_601_2667" x1="270" y1="30.499" x2="352.5" y2="347.499" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6370E7"/>
+<stop offset="1" stop-color="#6370E7" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_601_2667">
+<path d="M0 335C0 341.627 5.37258 347 12 347H378C384.627 347 390 341.627 390 335V0H0V335Z" fill="white"/>
+</clipPath>
+</defs>
+</svg>

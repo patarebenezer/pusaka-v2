@@ -1,0 +1,318 @@
+@extends('layouts.admin', ['kelolaMenu' => $kelolaMenu])
+
+@section('title', 'Rekap Bantuan')
+@section('menu_bantuan', 'active')
+@section('breadcrumb')
+    @parent
+    <li class="breadcrumb-item">Rekap Bantuan</li>
+    <li class="breadcrumb-item active" aria-current="page">Tambah</li>
+@endsection
+
+@push('css')
+    <style>
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            -webkit-transition: .4s;
+            transition: .4s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            -webkit-transition: .4s;
+            transition: .4s;
+        }
+
+        input:checked+.slider {
+            background-color: #2196F3;
+        }
+
+        input:focus+.slider {
+            box-shadow: 0 0 1px #2196F3;
+        }
+
+        input:checked+.slider:before {
+            -webkit-transform: translateX(26px);
+            -ms-transform: translateX(26px);
+            transform: translateX(26px);
+        }
+
+        /* Rounded sliders */
+        .slider.round {
+            border-radius: 34px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+    </style>
+    <!-- WYSIWYG Editor css -->
+@endpush
+
+@section('content')
+    <div class="row">
+        <div class="col-md-12 col-lg-12">
+            <x-card>
+                <x-slot name="header">
+                    <div class="card-title">Data Rekap Bantuan</div>
+                </x-slot>
+
+                <form action="{{ route('bantuan.rekap.update', ['id' => $data->id]) }}" method="post">
+                    @method('PUT')
+                    @csrf
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="mb-3">
+                                <label for="id_lembaga" class="form-label">
+                                    ID Lembaga
+                                </label>
+                                <input type="text" name="id_lembaga"
+                                    class="form-control @error('id_lembaga') is-invalid @enderror"
+                                    placeholder="Masukkan ID Lembaga" value="{{ old('id_lembaga', $data->id_lembaga) }}">
+                                @error('id_lembaga')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="nama_lembaga" class="form-label">
+                                    Nama Lembaga
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" name="nama_lembaga"
+                                    class="form-control @error('nama_lembaga') is-invalid @enderror"
+                                    placeholder="Masukkan Nama Lembaga"
+                                    value="{{ old('nama_lembaga', $data->nama_lembaga) }}">
+                                @error('nama_lembaga')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="tlp_lembaga" class="form-label">
+                                    Nomor Telepon Lembaga
+                                </label>
+                                <input type="text" name="tlp_lembaga"
+                                    class="form-control @error('tlp_lembaga') is-invalid @enderror"
+                                    placeholder="Masukkan Nomor Telepon Lembaga"
+                                    value="{{ old('tlp_lembaga', $data->tlp_lembaga) }}">
+                                @error('tlp_lembaga')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    Email Lembaga
+                                </label>
+                                <input type="email" name="email"
+                                    class="form-control @error('email') is-invalid @enderror"
+                                    placeholder="Masukkan Email Lembaga" value="{{ old('email', $data->email) }}">
+                                @error('email')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="alamat" class="form-label">
+                                    Alamat Lembaga
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <textarea name="alamat" rows="3" class="form-control @error('alamat') is-invalid @enderror"
+                                    placeholder="Masukkan Alamat Lembaga">{{ old('alamat', $data->alamat) }}</textarea>
+                                @error('alamat')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="provinsi_id" class="form-label">
+                                    Provinsi
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select name="provinsi_id" id="provinsi_id"
+                                    class="form-control @error('provinsi_id') is-invalid @enderror"
+                                    data-placeholder="Pilih Provinsi" data-allow-clear="true">
+                                    <option></option>
+                                    <option value="{{ $data->provinsi_id }}" selected>
+                                        {{ $data->provinsi->nama_provinsi }}
+                                    </option>
+                                </select>
+                                @error('provinsi_id')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="kabupaten_id" class="form-label">
+                                    Kabupaten
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select name="kabupaten_id" id="kabupaten_id"
+                                    class="kab form-control @error('kabupaten_id') is-invalid @enderror"
+                                    data-placeholder="Pilih Kabupaten" data-allow-clear="true">
+                                    <option></option>
+                                    <option value="{{ $data->kabupaten_id }}" selected>
+                                        {{ $data->kabupaten->nama_kabupaten }}
+                                    </option>
+                                </select>
+                                @error('kabupaten_id')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="jumlah" class="form-label">
+                                    Jumlah Bantuan
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" name="jumlah"
+                                    class="form-control @error('jumlah') is-invalid @enderror"
+                                    placeholder="Masukkan Jumlah Bantuan" value="{{ old('jumlah', $data->jumlah) }}">
+                                @error('jumlah')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="tahun_anggaran" class="form-label">
+                                    Tahun
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" name="tahun_anggaran"
+                                    value="{{ old('tahun_anggaran', $data->tahun_anggaran) }}"
+                                    class="form-control @error('tahun_anggaran') is-invalid @enderror" placeholder="Tahun"
+                                    min="2000" max="2100">
+                                @error('tahun_anggaran')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="thumbnail" class="form-label">
+                                    URL Thumbnail
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="url" name="thumbnail"
+                                    class="form-control @error('thumbnail') is-invalid @enderror"
+                                    placeholder="Masukkan url thumbnail"
+                                    value="{{ old('thumbnail', $data->thumbnail) }}">
+                                @error('thumbnail')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="mb-3">
+                                <label for="status_publish" class="form-label">
+                                    Apakah Anda ingin langsung mempublikasikan sekarang?
+                                </label>
+                                <label class="switch">
+                                    <input type="checkbox" name="status_publish" value="1"
+                                        @checked(old('status_publish', $data->status_publish) == 1)>
+                                    <span class="slider round"></span>
+                                </label>
+                                @error('status_publish')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary w-md">Perbarui</button>
+                    </div>
+                </form>
+            </x-card>
+        </div>
+    </div>
+@endsection
+
+@push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/i18n/id.js"></script>
+    <script>
+        $(document).ready(function() {
+
+            $('#provinsi_id').select2({
+                language: 'id',
+                ajax: {
+                    url: "{{ route('select2.provinsi') }}",
+                    type: 'GET',
+                    dataType: 'json',
+                    delay: 250,
+                    data: function(params) {
+                        return {
+                            search: params.term, // search term
+                            page: params.page || 1
+                        };
+                    },
+                    processResults: function(response) {
+                        return response;
+                    },
+                    cache: true
+                }
+            });
+
+            $('#provinsi_id').change(function() {
+                var id = $(this).val();
+
+                $('#kabupaten_id').empty();
+
+                $('#kabupaten_id').select2({
+                    language: 'id',
+                    ajax: {
+                        url: "{{ route('select2.kabupaten', '') }}" + "/" + id,
+                        type: 'GET',
+                        dataType: 'json',
+                        delay: 250,
+                        data: function(params) {
+                            return {
+                                search: params.term, // search term
+                                page: params.page || 1
+                            };
+                        },
+                        processResults: function(response) {
+                            return response;
+                        },
+                        cache: true
+                    }
+                });
+            });
+
+        });
+    </script>
+@endpush

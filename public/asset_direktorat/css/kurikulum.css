@@ -1,0 +1,109 @@
+.home-kurikulum .active {
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+.card-lembaga {
+    /* background-color: #168A46; */
+    width: 98px;
+    height: 121px;
+}
+
+.nama-lembaga {
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.jumlah-lembaga {
+    margin-top: 7px;
+    /* font-weight: bolder; */
+    font-weight: 900;
+    font-size: 17px;
+    color: #4271DB;
+}
+.col-9 span {
+    display: inline-block;
+    width: 100%;
+    height: fit-content;
+}
+.dropright .btn-transparent, .dropright .btn-transparent i{
+    font-size: 0.8rem;
+    color: #17A051;
+}
+.dropright .dropdown-menu{
+    width: 525px !important;
+    height: 475px !important;
+    border: 1px solid #BCBABA;
+    border-radius: 6px;
+}
+.dropright .dropdown-menu .content .input-group{
+    border: 1px solid #03662D;
+    border-radius: 5px;
+}
+.dropright .dropdown-menu .content .my-auto label{
+    font-weight: 700;
+    font-size: 1rem
+}
+
+th:first-child{
+    background-color: #FFB729; 
+    border-right: 1px solid #FFFF !important; 
+    border-bottom: 0 !important;
+}
+th{
+    background-color: #FFB729; 
+    border: 0 !important;
+    text-align: center;
+}
+
+div.dt-buttons button {
+    float: right;
+    margin-left: 10px;
+}
+
+.button-excel-h35{
+    height: 35px;
+}
+.button-excel-w109{
+    width: 109px;
+}
+
+.button-excel-orange{
+    background: rgb(239, 137, 28);
+}
+.button-excel-orange:hover{
+    background: rgb(255, 201, 76);
+}
+.current{
+    border: 0 !important;
+    border-radius: 0px !important;
+    color: white !important;
+    background-color: #17A051 !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: none;
+    border-radius: 0px !important;
+    color: black !important; /*change the hover text color*/
+}
+/*below block of css for change style when active*/
+.dataTables_wrapper .dataTables_paginate .paginate_button:active {
+    background: none;
+    border-radius: 0px !important;
+    border: 1px solid #17A051 !important;
+    color: #17A051 !important;
+}
+.pesantren, .pdf, .spm, .mdt, .lpq, .kesetaraan, .mahadaly{
+    float: left;
+}
+.nav-item-profileponpes {
+    border-bottom: 2px solid #17A051;
+    /* border-radius: 0px 20px 20px 0px; */
+    /* border-radius: 0px 0px 0px 10px; */
+}
+
+.detail-lembaga .active {
+    border-top: 2px solid #17A051;
+    border-right: 2px solid #17A051;
+    /* line-height: 10px; */
+    border-left: 2px solid #17A051;
+    border-bottom: none;
+    border-radius: 10px 10px 0px 0px;
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+@include('mobile.partials.head')
+
+
+<body>
+   
+    <main class="main-wrapper">
+
+        <div class="container">
+
+
+             <!-- ...:::Start Navbar Section:::... -->
+            <div class="header-section ph-15px navbar-top-white" >
+                <div class="container">
+                    <!-- Start Navbar Area -->
+                    <div class="header-area">
+                        <div class="header-top-area header-top-area--style-1">
+                            <ul class="event-list" >
+                                <li >
+                                    <div class="login-wrapper">
+                                        <div class="section-content">
+                                            <a href="@if($jenis=='lembaga_agama') {{ route('public.agama.lembaga_agama' , ['agama' => 'hindu']) }} @else {{ route('public.agama.lembaga_keagamaan' , ['agama' => 'hindu']) }} @endif">
+                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7.25 3.75L2.75 8.25M2.75 8.25L7.25 12.75M2.75 8.25H13.25" stroke="#222222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            &nbsp;&nbsp;
+                                            Detail {{$jenisText}}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                <!-- End Navbar Area -->
+                </div>
+            </div>
+            <!-- ...:::End Navbar Section:::... -->
+
+           
+           <div class="section-gap-top-70 ph-15px">
+
+                            <ul class="cart-item-list" >
+                                <li class="kitab-list-item" style="background:#E8FBFB;">
+                                    <div class="number" style="background-image:url({{asset('mobile')}}/assets/images/img_lembaga_buddha.svg);background-size: cover;  background-repeat: no-repeat;margin-right:10px;">
+                                      
+                                    </div>
+                                    
+                                    <div class="content">
+                                        <div class="details">
+                                            <div>
+                                                <p>{{$dataLembagaHindu->nama_lembaga}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                
+                
+                <p style="font-size:16px;margin-top:20px;">
+                   alamat
+                </p>    
+                    
+                <p style="font-size:12px;color:#4F4F4F;">
+                    {{($dataLembagaHindu->alamat!=null) ? $dataLembagaHindu->alamat  : '-'}}
+                </p>
+
+                <hr/>
+
+
+                <hr/>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    @include('mobile.partials.js')
+
+</body>
+
+</html>

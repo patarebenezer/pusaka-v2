@@ -1,0 +1,8 @@
+runner:
+  eslint:
+    cmd: "eslint"
+    pattern: "^\\S+:(\\d+):(\\d+):\\s+(warning|error)\\s+-\\s+(.*)$"
+#    pattern: "^(?P<path>.*):(line: (?P<line>\d+), col: (?P<col>\d+), message: (?P<message>.+)|(?P<message>.+))$"
+    reporter:
+      gitlab-mr-discussion:
+        filter-mode: added

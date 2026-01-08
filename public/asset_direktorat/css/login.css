@@ -1,0 +1,58 @@
+body {
+    background-size: cover;
+    background-color: FFFFFF;
+}
+.form-control {
+    border: 0;
+    outline: none;
+    border-radius: 8px;
+}
+.input-group-addon {
+    border: 0;
+    outline: none;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    margin-left: -5px;
+    margin-top: 4px;
+}
+.btn-login{
+    background-color: #41D7BE;
+    text: white;
+    font-size: 13px;
+    font-weight: 500;
+}
+.btn-login:hover {
+    background-color: #44c7b1;
+    text: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+    .inline{
+        max-width:400px;
+        /* margin:auto; */
+    }
+      
+    .input-icons {
+        width: 100%;
+        margin-bottom: 10px;
+        text-align: start;
+
+    }
+      
+    .input-group-login i{
+        padding: 15px;
+        position:absolute;
+        text-align: start;
+        color: #6370E7;
+    }
+    .icon {
+
+    }
+      
+    .input-field {
+        width: 100%;
+        padding: 10px;
+        text-align: center;
+        margin-bottom: 3px;
+    }
